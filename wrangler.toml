@@ -1,0 +1,38 @@
+# طيور العز — Cloudflare Workers (config from repository root)
+name = "toyur-al-ezz-store"
+main = "aurora/src/index.js"
+compatibility_date = "2026-12-24"
+
+[assets]
+directory = "./aurora/public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "toyur-al-ezz-db"
+database_id = "5b179f79-dfd7-48e3-a72f-a9e2008f34ca"
+migrations_dir = "aurora/migrations"
+
+[[kv_namespaces]]
+binding = "MEDIA_KV"
+id = "e2d517e4a63844659c73e6b9eae98b39"
+
+[vars]
+MAX_IMAGE_BYTES = "2000000"
+MAX_TOTAL_MEDIA_MB = "800"
+SESSION_DAYS = "14"
+
+[triggers]
+crons = ["17 3 * * *"]
+
+[observability]
+enabled = true
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+# Secret: ADMIN_SETUP_TOKEN (set it in Cloudflare Worker settings; never commit it)

@@ -1,0 +1,17 @@
+{
+  "name": "toyur-al-ezz-store",
+  "version": "1.0.2",
+  "private": true,
+  "type": "module",
+  "description": "طيور العز — Cloudflare Worker storefront and admin",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply toyur-al-ezz-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply toyur-al-ezz-db --remote",
+    "test": "node --test --no-warnings aurora/tests/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
