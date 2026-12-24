@@ -39,6 +39,12 @@ async function handle(request, env) {
   if (p === '/manifest.webmanifest') return manifest(env);
   if (p === '/sitemap.xml') return sitemap(env, url);
   if (p === '/robots.txt') return robots(url);
+  // افصل لوحة الإدارة عن واجهة المتجر: الجذر دائمًا متجر العملاء.
+  if (p === '/admin') return Response.redirect(new URL('/admin/', url), 308);
+  if (p === '/admin/') {
+    const adminUrl = new URL('/admin/index.html', url);
+    return env.ASSETS.fetch(new Request(adminUrl, { method: request.method, headers: request.headers }));
+  }
   if (SHELL.test(p)) return serveShell(env, request, url);
   let res = await env.ASSETS.fetch(request);
   if (res.status === 404) {
