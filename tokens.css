@@ -1,0 +1,36 @@
+/* AURORA Design Tokens — غيّر الهوية بالكامل من هنا أو من لوحة الإدارة (تخصيص المتجر) */
+:root {
+  /* ألوان الهوية (تُستبدل ديناميكيًا من إعدادات المتجر) */
+  --ink: #172820;
+  --navy: #173D30;
+  --primary: #246348;
+  --primary-bright: #347D5B;
+  --accent: #D6A84B;
+  --surface: #F4F7F2;
+  --white: #FFFFFF;
+  --muted: #66766D;
+  /* مشتقات تتبع الألوان تلقائيًا */
+  --line: color-mix(in srgb, var(--ink) 11%, transparent);
+  --line-strong: color-mix(in srgb, var(--ink) 20%, transparent);
+  --primary-soft: color-mix(in srgb, var(--primary) 10%, var(--white));
+  --primary-dark: color-mix(in srgb, var(--primary) 82%, var(--ink));
+  --danger: #D1344B;
+  --danger-soft: #FCEBEE;
+  --ok: #1F9D6A;
+  --ok-soft: #E4F6EE;
+  --warn: #B7791F;
+  /* خطوط */
+  --font-display: 'Readex Pro', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  /* هندسة */
+  --radius: 14px;
+  --radius-sm: calc(var(--radius) * .6);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --container: 1280px;
+  --gutter: clamp(14px, 3.2vw, 32px);
+  --shadow-1: 0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent), 0 4px 14px color-mix(in srgb, var(--ink) 6%, transparent);
+  --shadow-2: 0 10px 40px color-mix(in srgb, var(--navy) 22%, transparent);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --header-h: 68px;
+  --bottom-nav-h: 64px;
+}

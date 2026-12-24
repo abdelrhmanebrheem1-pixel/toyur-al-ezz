@@ -1,0 +1,42 @@
+# AURORA Universal Store — Cloudflare Workers config
+name = "toyur-al-ezz-store"
+main = "src/index.js"
+compatibility_date = "2026-12-24"
+
+# الواجهة الثابتة (متجر + لوحة إدارة + PWA). الـ Worker يمر عليها أولاً ليضيف الـ SEO والأمان.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# قاعدة البيانات D1  (أنشئها: npx wrangler d1 create aurora-db ثم ضع database_id هنا)
+[[d1_databases]]
+binding = "DB"
+database_name = "toyur-al-ezz-db"
+database_id = "5b179f79-dfd7-48e3-a72f-a9e2008f34ca"
+migrations_dir = "migrations"
+
+# تخزين الصور KV  (أنشئه: npx wrangler kv namespace create MEDIA_KV)
+[[kv_namespaces]]
+binding = "MEDIA_KV"
+id = "e2d517e4a63844659c73e6b9eae98b39"
+
+[vars]
+MAX_IMAGE_BYTES = "2000000"     # أقصى حجم للصورة بعد الضغط (بايت)
+MAX_TOTAL_MEDIA_MB = "800"      # سقف إجمالي الصور (الخطة المجانية لـ KV = 1GB)
+SESSION_DAYS = "14"
+
+# تنظيف الجلسات المنتهية وسجل Rate Limit يوميًا
+[triggers]
+crons = ["17 3 * * *"]
+
+[observability]
+enabled = true
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+# الأسرار (لا توضع هنا): npx wrangler secret put ADMIN_SETUP_TOKEN
