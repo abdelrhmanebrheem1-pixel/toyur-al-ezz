@@ -1,0 +1,2 @@
+# انسخ هذا الملف إلى .dev.vars للتطوير المحلي فقط (لا ترفعه إلى GitHub)
+ADMIN_SETUP_TOKEN=change-me-to-a-long-random-string
